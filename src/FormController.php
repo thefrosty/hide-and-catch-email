@@ -48,7 +48,10 @@ final class FormController
     public function maybeHandle(): void
     {
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- Public form; protected by honeypot and rate limiting.
-        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ($_POST['hace_action'] ?? '') !== 'submit') {
+        $method = sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? ''));
+        $action = sanitize_key(wp_unslash($_POST['hace_action'] ?? ''));
+
+        if ($method !== 'POST' || $action !== 'submit') {
             return;
         }
 

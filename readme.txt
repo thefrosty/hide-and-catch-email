@@ -1,4 +1,4 @@
-=== Hide and Catch Email ===
+=== Hide & Catch Email ===
 Contributors: austyfrosty
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=F8F3JJ9ERQBYS
 Tags: email, lead generation, hide content, gated content
