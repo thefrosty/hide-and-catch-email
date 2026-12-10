@@ -1,0 +1,96 @@
+/* Hide & Catch Email: deliberately light styles that inherit from the theme. */
+
+.hace-gate.is-locked {
+	margin-block: 1.5em;
+	padding: clamp(1em, 3vw, 1.75em);
+	border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	border-radius: 8px;
+}
+
+.hace-intro > :first-child { margin-block-start: 0; }
+
+.hace-form {
+	display: grid;
+	gap: 1em;
+	margin: 0;
+}
+
+.hace-form.is-busy {
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+.hace-field {
+	display: grid;
+	gap: 0.35em;
+	margin: 0;
+}
+
+.hace-field label { font-weight: 600; }
+
+.hace-field input[type="text"],
+.hace-field input[type="email"],
+.hace-field textarea {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.55em 0.7em;
+	font: inherit;
+}
+
+.hace-field [aria-invalid="true"] {
+	border-color: #b32d2e;
+	outline-color: #b32d2e;
+}
+
+.hace-field--checkbox {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.hace-field--checkbox label { font-weight: 400; }
+
+.hace-field__error {
+	margin: 0;
+	color: #b32d2e;
+	font-size: 0.9em;
+}
+
+.hace-message {
+	margin: 0;
+	padding: 0.65em 0.85em;
+	border-radius: 4px;
+	background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.hace-message.is-error {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.hace-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1em;
+	margin: 0;
+}
+
+.hace-form [hidden] { display: none !important; }
+
+/* Honeypot: off-screen for people, still present for bots. */
+.hace-hp {
+	position: absolute !important;
+	inset-inline-start: -10000px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.hace-notice {
+	padding: 0.5em 0.75em;
+	border-inline-start: 3px solid #dba617;
+	background: #fcf9e8;
+	color: #3c3c3c;
+	font-size: 0.875em;
+}

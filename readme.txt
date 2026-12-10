@@ -1,118 +1,107 @@
 === Hide and Catch Email ===
 Contributors: austyfrosty
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=F8F3JJ9ERQBYS
-Tags: shortcode, replace, email, content, catch-email, hide-content
-Requires at least: 3.0
-Tested up to: 4.2
-Stable tag: trunk
+Tags: email, lead generation, hide content, gated content
+Requires at least: 6.7
+Tested up to: 7.2
+Requires PHP: 8.3
+Stable tag: 1.0.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a metabox to post/page and allows you to hide the content, and show only on form submission.
+Hide a post's content behind a simple email-capture form.
 
 == Description ==
 
-Replace the any public post types content with a form. Any visitor (who is not logged-in and/or set to a certain user role **set by you on a per post basis**) would have to fill out the form to see said content. Right now the form consists of a name field, email field and comment field. The form has a built in spam deterant *honey-pot* method.
+Replace the content of any public post type with a short form. Visitors who are not logged in (or who don't have the role you choose, per post) fill in their name, email and a comment to reveal the content. You get each submission by email.
 
-There are two options per each post for the cotent replacement. 1) capability => defaults to 'activate_plugins'. 2) text => defualts to empty - (the text you'd like placed before the form). 
+* **Hide a whole post:** tick "Hide this content behind the email form" in the Hide & Catch Email box on the edit screen.
+* **Skip the form for your team:** choose which role and above always sees the content.
+* **Fast and light:** a small, dependency-free script submits the form without a page reload. The form still works with JavaScript turned off.
+* **Spam protection:** a hidden honeypot field plus per-visitor rate limiting.
+* **Theme friendly:** override the form template by copying `templates/form-details.php` to `your-theme/hide-and-catch-email/form-details.php`.
 
-There are no furthur options or ways to view who has submitted which form beyond the email you receive. If you would like to keep a copy of all submissions per post please upgrade to the [Pro version](http://extendd.com/plugin/hide-content-catch-email-pro/), including double spam protection and AJAX submissions.
+Need to hide just part of a post with a block, a log of every submission or email verification? Add [Hide & Catch Email Pro](https://frosty.media/plugins/wordpress-lead-generation/), which runs on top of this plugin.
 
-For requests or feedback please leave comments on [Hide &amp; Catch Email](http://austin.passy.co/wordpress-plugins/hide-and-catch-email/).
+= For developers =
+
+* `hace_is_unlocked( $post_id )` checks access.
+* `hace_loaded` fires with the plugin instance once its services are ready; add-ons (including Pro) hook in there.
+* Filters include `hace_notification_recipient`, `hace_cookie_lifetime`, `hace_rate_limit`, `hace_require_message`, `hace_allow_send_copy`, `hace_capability_options` and `hace_settings_fields`.
+* The JavaScript dispatches a `hace:unlocked` event on `document` after content is revealed.
+
+= Page caching =
+
+Visitors who unlock a post receive a `hace_unlocked_{post ID}` cookie. If your page cache serves the same HTML to everyone, configure it to bypass the cache when a cookie starting with `hace_unlocked_` is present.
 
 == Installation ==
 
-Follow the steps below to install the plugin.
-
-1. Upload the `hide-and-catch-email` directory to the /wp-content/plugins/ directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-
-== Screenshots ==
-
-1. Replacement form
-2. Replacement form with error
-3. Metabox
+1. Upload the `hide-and-catch-email` folder to `/wp-content/plugins/`, or install it from Plugins → Add New.
+2. Activate the plugin.
+3. Edit a post and use the Hide & Catch Email box.
 
 == Frequently Asked Questions ==
 
 = Where can I view submissions? =
-You'll have to upgade to the [Pro version](http://extendd.com/plugin/hide-content-catch-email-pro/) to view submission on each post.
 
-= Why create this plugin? =
-I created this plugin to hide certain content and only reveal it when a user enters there email addresss.
+Each submission is emailed to the site admin address. The [Pro version](https://frosty.media/plugins/wordpress-lead-generation/) also keeps a log on each post.
+
+= Does it work with the block editor? =
+
+Yes. The settings box appears in the editor sidebar.
+
+= How long does a post stay unlocked? =
+
+Seven days by default. Change it with the `hace_cookie_lifetime` filter.
+
+== Screenshots ==
+
+1. Replacement form
+2. Replacement form with an error
+3. Settings box
 
 == Changelog ==
 
-= Version 0.4 (12/17/14) =
+= 1.0.0 (2026-12-09) =
+
+* Rebuilt for PHP 8.3+ and WordPress 6.7+.
+* New: dependency-free JavaScript (no jQuery) that submits through the REST API and reveals content without a reload; works without JavaScript too.
+* New: rate limiting, accessible error messages and an overridable form template.
+* New: excerpts and feeds no longer expose hidden content.
+* Security: signed, HttpOnly unlock cookies scoped to each post; all output escaped; meta box nonce and capability checks.
+* New: the settings box links to Pro's Hidden Content block when you use the block editor without Pro.
+* New: `hace_loaded` action for add-ons, and an `html` settings field type.
+* Changed: clearer label for the main checkbox ("Hide the entire post content behind the email form").
+* Changed: leftover `[hide-content]` tags from versions before 0.3 are quietly removed, along with anything inside them.
+* Fix: the "send a copy" email now goes through `wp_mail()`.
+* Fix: the comments field is refilled after an error.
+* Changed: the text domain is now `hide-and-catch-email`.
+* Changed: visitors who unlocked content with an earlier version will need to submit the form once more.
+
+= 0.4 (12/17/14) =
 
 * Ready for WordPress 4.1
 * Change mail to wp_mail
 
-= Version 0.3.5.1 (12/3/12) =
+= 0.3.5.1 (12/3/12) =
 
 * Removed PHP4 activation.
 * Updated dashboard.
 
-= Version 0.3.5 (11/8/11) =
+= 0.3.5 (11/8/11) =
 
 * Feeds updated.
 * WordPress 3.3 check.
 
-= Version 0.3.4 (9/8/11) =
-
-* Dashboard fix.
-
-= Version 0.3.3 (6/23/11) =
-
-* [BUG FIX] An error in the dashboard widget is casuing some large images. Sorry. Always escape.
-
-= Version 0.3.2 (3/30/11) =
-
-* Dashboard widget updated.
-
-= Version 0.3.1 (3/15/11) =
-
-* Changed variable where user was getting email instead of site admin.
-
-= Version 0.3 (3/10/11) =
+= 0.3 (3/10/11) =
 
 * Complete rewrite of plugin.
-* Setting page removed
-* Fixed header already sent by (...).
-* Removed shortcode.
-* Replaces the whole $content. Use included meta box.
-* TODO:
-** Use AJAX replacement.
-** Already 90% written, just needs cross browser testing.
 
-= Version 0.2.3 (2/24/11) =
-
-* Removed javscript link causing hang-ups.
-
-= Version 0.2.2 (2/9/11) =
-
-* Updated the feed parser to comply with deprecated `rss.php` and use `class-simplepie.php`
-
-= Version 0.2.1 =
-
-* Definitions we're all pointing to the incorrect directories.
-* Removed unnecessary files.
-* Cleaned up option and pointed link to correct address in WordPress
-
-= Version 0.2 =
+= 0.2 =
 
 * Initial Release.
 
-= Version 0.1 =
-
-* First build.
-
-
 == Upgrade Notice ==
 
-= 0.3 =
-Complete rewrite using OOP. Removed shotcodes! Uses full content replacement via metabox.
-
-= 0.2.2 =
-Had some issues with SVN, and come files may have been moved, if you have issues, delete and reinstall.
-
-= 0.2 =
-First releasem expect bugs, please report to [Hide and Catch Email](http://austinpassy.com/wordpress-plugins/hide-and-catch-email)
+= 1.0.0 =
+Requires PHP 8.3 and WordPress 6.7. Rebuilt with modern, jQuery-free code. Existing post settings are kept.
