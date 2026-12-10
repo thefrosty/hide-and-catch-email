@@ -63,7 +63,7 @@ final class SubmissionHandler
          * @param WP_Post                 $post     Post being unlocked.
          */
         $handlers = (array) apply_filters('hace_step_handlers', ['details' => $this->handleDetails(...)], $post);
-        $handler  = $handlers[$step] ?? null;
+        $handler = $handlers[$step] ?? null;
 
         if (!is_callable($handler)) {
             return Result::error(__('Nothing has been submitted.', 'hide-and-catch-email'), step: 'details');
@@ -184,13 +184,13 @@ final class SubmissionHandler
             : '';
 
         return [
-            'name'       => mb_substr(sanitize_text_field($get('name')), 0, 100),
-            'email'      => sanitize_email($get('email')),
-            'raw_email'  => $get('email'),
-            'message'    => mb_substr(sanitize_textarea_field($get('message')), 0, 5000),
-            'send_copy'  => Settings::isTruthy($get('send_copy')),
-            'hp'         => $get('hp'),
-            'key'        => sanitize_text_field($get('key')),
+            'name' => mb_substr(sanitize_text_field($get('name')), 0, 100),
+            'email' => sanitize_email($get('email')),
+            'raw_email' => $get('email'),
+            'message' => mb_substr(sanitize_textarea_field($get('message')), 0, 5000),
+            'send_copy' => Settings::isTruthy($get('send_copy')),
+            'hp' => $get('hp'),
+            'key' => sanitize_text_field($get('key')),
             'submission' => sanitize_key($get('submission')),
         ];
     }

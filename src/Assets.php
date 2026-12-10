@@ -48,17 +48,17 @@ final class Assets
             Plugin::VERSION,
             [
                 'in_footer' => true,
-                'strategy'  => 'defer',
+                'strategy' => 'defer',
             ]
         );
 
         $config = [
             'restUrl' => esc_url_raw(rest_url(RestController::ROUTE_NAMESPACE . '/submit')),
             // Only logged-in users need a REST nonce; omitting it keeps cached pages working for visitors.
-            'nonce'   => is_user_logged_in() ? wp_create_nonce('wp_rest') : '',
-            'i18n'    => [
+            'nonce' => is_user_logged_in() ? wp_create_nonce('wp_rest') : '',
+            'i18n' => [
                 'submitting' => __('Submitting…', 'hide-and-catch-email'),
-                'error'      => __('Something went wrong. Please try again.', 'hide-and-catch-email'),
+                'error' => __('Something went wrong. Please try again.', 'hide-and-catch-email'),
             ],
         ];
 

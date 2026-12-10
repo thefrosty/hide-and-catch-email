@@ -21,9 +21,9 @@ defined('ABSPATH') || exit;
 final class MetaBox
 {
 
-    public const string ID     = 'hide-and-catch-email';
-    public const string NONCE  = 'hace_save_settings';
-    public const string FIELD  = 'hace_settings';
+    public const string ID = 'hide-and-catch-email';
+    public const string NONCE = 'hace_save_settings';
+    public const string FIELD = 'hace_settings';
 
     /**
      * @param Plugin $plugin Plugin instance.
@@ -96,7 +96,7 @@ final class MetaBox
     private function renderField(string $id, array $field, string $value): void
     {
         $input_id = 'hace-field-' . $id;
-        $name     = self::FIELD . '[' . $id . ']';
+        $name = self::FIELD . '[' . $id . ']';
 
         printf('<div class="hace-setting hace-setting--%s" style="margin-block:0 1em">', esc_attr($id));
 

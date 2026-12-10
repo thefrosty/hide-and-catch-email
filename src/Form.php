@@ -50,15 +50,15 @@ final class Form
             : (string) apply_filters('hace_initial_step', 'details', $post_id);
 
         $ctx = [
-            'post_id'  => $post_id,
-            'gate_id'  => $gate_id,
-            'step'     => $step,
-            'intro'    => isset($args['intro']) ? (string) $args['intro'] : $this->plugin->settings->intro($post_id),
-            'action'   => (string) (get_permalink($post_id) ?: home_url('/')),
-            'message'  => $result?->message ?? '',
+            'post_id' => $post_id,
+            'gate_id' => $gate_id,
+            'step' => $step,
+            'intro' => isset($args['intro']) ? (string) $args['intro'] : $this->plugin->settings->intro($post_id),
+            'action' => (string) (get_permalink($post_id) ?: home_url('/')),
+            'message' => $result?->message ?? '',
             'is_error' => $result?->status === ResultStatus::Error,
-            'values'   => $result?->values ?? [],
-            'errors'   => $result?->errors ?? [],
+            'values' => $result?->values ?? [],
+            'errors' => $result?->errors ?? [],
         ];
 
         /**

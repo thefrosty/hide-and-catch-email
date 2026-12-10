@@ -56,9 +56,9 @@ final class FormController
         // phpcs:enable
 
         $post_id = absint($input['hace_post_id'] ?? 0);
-        $step    = sanitize_key((string) ($input['hace_step'] ?? 'details'));
-        $gate    = sanitize_text_field((string) ($input['hace_gate'] ?? ''));
-        $result  = $this->plugin->handler->handle($post_id, $step, (array) $input);
+        $step = sanitize_key((string) ($input['hace_step'] ?? 'details'));
+        $gate = sanitize_text_field((string) ($input['hace_gate'] ?? ''));
+        $result = $this->plugin->handler->handle($post_id, $step, (array) $input);
 
         if ($result->status === ResultStatus::Unlocked) {
             wp_safe_redirect((string) get_permalink($post_id));
@@ -66,7 +66,7 @@ final class FormController
         }
 
         $this->results[$post_id] = [
-            'gate'   => $gate,
+            'gate' => $gate,
             'result' => $result,
         ];
     }

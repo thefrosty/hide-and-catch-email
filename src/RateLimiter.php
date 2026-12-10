@@ -38,7 +38,7 @@ final class RateLimiter
             return true;
         }
 
-        $key   = 'hace_rl_' . md5($bucket . '|' . $post_id . '|' . $this->ip());
+        $key = 'hace_rl_' . md5($bucket . '|' . $post_id . '|' . $this->ip());
         $count = (int) get_transient($key);
 
         if ($count >= $limit) {

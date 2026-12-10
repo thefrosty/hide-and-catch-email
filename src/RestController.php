@@ -47,28 +47,28 @@ final class RestController
             self::ROUTE_NAMESPACE,
             '/submit',
             [
-                'methods'             => WP_REST_Server::CREATABLE,
-                'callback'            => $this->submit(...),
+                'methods' => WP_REST_Server::CREATABLE,
+                'callback' => $this->submit(...),
                 // Public form: anyone may submit. Abuse is limited by the honeypot and rate limiter.
                 'permission_callback' => '__return_true',
-                'args'                => [
+                'args' => [
                     'post_id' => [
-                        'type'     => 'integer',
+                        'type' => 'integer',
                         'required' => true,
-                        'minimum'  => 1,
+                        'minimum' => 1,
                     ],
-                    'step'    => [
-                        'type'    => 'string',
+                    'step' => [
+                        'type' => 'string',
                         'default' => 'details',
                         'pattern' => '^[a-z_]+$',
                     ],
-                    'gate'    => [
-                        'type'    => 'string',
+                    'gate' => [
+                        'type' => 'string',
                         'default' => '',
                         'pattern' => '^[0-9]+-[0-9]+$|^$',
                     ],
-                    'fields'  => [
-                        'type'    => 'object',
+                    'fields' => [
+                        'type' => 'object',
                         'default' => [],
                     ],
                 ],
@@ -84,9 +84,9 @@ final class RestController
     public function submit(WP_REST_Request $request): WP_REST_Response
     {
         $post_id = (int) $request->get_param('post_id');
-        $gate    = (string) $request->get_param('gate');
-        $result  = $this->plugin->handler->handle($post_id, (string) $request->get_param('step'), (array) $request->get_param('fields'));
-        $data    = $result->toArray();
+        $gate = (string) $request->get_param('gate');
+        $result = $this->plugin->handler->handle($post_id, (string) $request->get_param('step'), (array) $request->get_param('fields'));
+        $data = $result->toArray();
 
         if ($result->status === ResultStatus::Step) {
             $data['html'] = $this->plugin->form->render($post_id, $gate, result: $result);

@@ -104,8 +104,8 @@ final class Gate
         $body = $this->plugin->form->render($post_id, $gate_id, $args);
 
         $attributes = [
-            'class'          => 'hace-gate is-locked hace-gate--' . sanitize_html_class($context),
-            'id'             => 'hace-gate-' . $gate_id,
+            'class' => 'hace-gate is-locked hace-gate--' . sanitize_html_class($context),
+            'id' => 'hace-gate-' . $gate_id,
             'data-hace-gate' => $gate_id,
             'data-hace-post' => (string) $post_id,
         ];

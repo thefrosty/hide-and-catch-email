@@ -21,9 +21,9 @@ defined('ABSPATH') || exit;
 final class Settings
 {
 
-    public const string META_HIDE         = '_HACE';
-    public const string META_CAPABILITY   = '_HACE_Capability';
-    public const string META_INTRO        = '_HACE_Content';
+    public const string META_HIDE = '_HACE';
+    public const string META_CAPABILITY = '_HACE_Capability';
+    public const string META_INTRO = '_HACE_Content';
     public const string DEFAULT_CAPABILITY = 'activate_plugins';
 
     /**
@@ -44,11 +44,11 @@ final class Settings
                 '',
                 $field['key'],
                 [
-                    'type'              => 'string',
-                    'single'            => true,
-                    'show_in_rest'      => false,
+                    'type' => 'string',
+                    'single' => true,
+                    'show_in_rest' => false,
                     'sanitize_callback' => fn(mixed $value): string => $this->sanitize($field, $value),
-                    'auth_callback'     => static fn(mixed $allowed, mixed $meta_key, mixed $post_id): bool => current_user_can('edit_post', (int) $post_id),
+                    'auth_callback' => static fn(mixed $allowed, mixed $meta_key, mixed $post_id): bool => current_user_can('edit_post', (int) $post_id),
                 ]
             );
         }
@@ -68,31 +68,31 @@ final class Settings
     public function fields(): array
     {
         $fields = [
-            'hide'       => [
-                'key'         => self::META_HIDE,
-                'type'        => 'checkbox',
-                'label'       => __('Hide the entire post content behind the email form', 'hide-and-catch-email'),
+            'hide' => [
+                'key' => self::META_HIDE,
+                'type' => 'checkbox',
+                'label' => __('Hide the entire post content behind the email form', 'hide-and-catch-email'),
                 'description' => __('When ticked, the full content is replaced by the email form gate. Visitors see only the form until they submit it.', 'hide-and-catch-email'),
-                'default'     => '',
+                'default' => '',
             ],
             'capability' => [
-                'key'         => self::META_CAPABILITY,
-                'type'        => 'select',
-                'label'       => __('Skip the form for', 'hide-and-catch-email'),
+                'key' => self::META_CAPABILITY,
+                'type' => 'select',
+                'label' => __('Skip the form for', 'hide-and-catch-email'),
                 'description' => __('Logged-in users with this role or higher always see the content.', 'hide-and-catch-email'),
-                'options'     => $this->capabilityOptions(),
-                'default'     => self::DEFAULT_CAPABILITY,
+                'options' => $this->capabilityOptions(),
+                'default' => self::DEFAULT_CAPABILITY,
             ],
-            'intro'      => [
-                'key'         => self::META_INTRO,
-                'type'        => 'textarea',
-                'label'       => __('Text above the form', 'hide-and-catch-email'),
+            'intro' => [
+                'key' => self::META_INTRO,
+                'type' => 'textarea',
+                'label' => __('Text above the form', 'hide-and-catch-email'),
                 'description' => __('Optional. Explain what visitors get by submitting the form.', 'hide-and-catch-email'),
-                'default'     => '',
+                'default' => '',
             ],
-            'upgrade'    => [
-                'type'    => 'html',
-                'html'    => sprintf(
+            'upgrade' => [
+                'type' => 'html',
+                'html' => sprintf(
                     '<p class="description">%s <a href="%s" target="_blank" rel="noopener noreferrer">%s<span class="screen-reader-text"> %s</span></a></p>',
                     esc_html__('Want to hide only part of a post? Hide & Catch Email Pro adds a Hidden Content block.', 'hide-and-catch-email'),
                     esc_url('https://frosty.media/plugins/wordpress-lead-generation/'),
@@ -130,12 +130,12 @@ final class Settings
     public function capabilityOptions(): array
     {
         $options = [
-            __('Super Admin', 'hide-and-catch-email')   => 'manage_network',
+            __('Super Admin', 'hide-and-catch-email') => 'manage_network',
             __('Administrator', 'hide-and-catch-email') => 'activate_plugins',
-            __('Editor', 'hide-and-catch-email')        => 'moderate_comments',
-            __('Author', 'hide-and-catch-email')        => 'edit_published_posts',
-            __('Contributor', 'hide-and-catch-email')   => 'edit_posts',
-            __('Subscriber', 'hide-and-catch-email')    => 'read',
+            __('Editor', 'hide-and-catch-email') => 'moderate_comments',
+            __('Author', 'hide-and-catch-email') => 'edit_published_posts',
+            __('Contributor', 'hide-and-catch-email') => 'edit_posts',
+            __('Subscriber', 'hide-and-catch-email') => 'read',
         ];
 
         /**
@@ -158,9 +158,9 @@ final class Settings
 
         return match ($field['type'] ?? 'text') {
             'checkbox' => self::isTruthy($value) ? '1' : '',
-            'select'   => $this->sanitizeSelect($field, $value),
+            'select' => $this->sanitizeSelect($field, $value),
             'textarea' => sanitize_textarea_field($value),
-            default    => sanitize_text_field($value),
+            default => sanitize_text_field($value),
         };
     }
 
@@ -173,7 +173,7 @@ final class Settings
      */
     private function sanitizeSelect(array $field, string $value): string
     {
-        $value   = sanitize_key($value);
+        $value = sanitize_key($value);
         $allowed = array_map('strval', array_values((array) ($field['options'] ?? [])));
 
         if (in_array($value, $allowed, true)) {
