@@ -1,6 +1,6 @@
 # Hide & Catch Email
 
-[![CI Tests](https://github.com/thefrosty/hide-and-catch-email/actions/workflows/main.yml/badge.svg)](https://github.com/thefrosty/hide-and-catch-email/actions/workflows/main.yml)
+[![CI Tests](https://github.com/thefrosty/wp-hide-and-catch-email/actions/workflows/main.yml/badge.svg)](https://github.com/thefrosty/wp-hide-and-catch-email/actions/workflows/main.yml)
 [![WordPress Plugin Version](https://img.shields.io/wordpress/plugin/v/hide-and-catch-email)](https://wordpress.org/plugins/hide-and-catch-email/)
 
 **Contributors:** austyfrosty  
@@ -62,7 +62,7 @@ Visitors who unlock a post receive a `hace_unlocked_{post ID}` cookie. If your p
 2. Activate the plugin.
 3. Edit a post and use the Hide & Catch Email box.
 
-Release zips are also attached to each [GitHub release](https://github.com/thefrosty/hide-and-catch-email/releases).
+Release zips are also attached to each [GitHub release](https://github.com/thefrosty/wp-hide-and-catch-email/releases).
 
 ## Frequently Asked Questions
 
