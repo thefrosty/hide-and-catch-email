@@ -18,6 +18,9 @@ Hide a post's content behind a simple email-capture form.
 <a href="https://wordpress.org/plugins/hide-and-catch-email/"><img src="./.wordpress-org/banner-1544x500.png" width="1544" alt="Hide & Catch Email"></a>
 </p>
 
+> [!TIP]
+> **Need more? [Hide & Catch Email Pro](https://frosty.media/plugins/wordpress-lead-generation/)** adds a Hidden Content block to hide just part of a post, a log of every submission, and email verification with a one-time code. It runs on top of this plugin.
+
 ## Description
 
 Replace the content of any public post type with a short form. Visitors who are not logged in (or who don't have the role you choose, per post) fill in their name, email and a comment to reveal the content. You get each submission by email.
