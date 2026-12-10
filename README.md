@@ -80,12 +80,12 @@ Seven days by default. Change it with the `hace_cookie_lifetime` filter.
 
 ## Screenshots
 
-1. Replacement form  
-   ![Replacement form](./.wordpress-org/screenshot-1.png)
-2. Replacement form with an error  
-   ![Replacement form with an error](./.wordpress-org/screenshot-2.png)
-3. Settings box  
-   ![Settings box](./.wordpress-org/screenshot-3.png)
+1. The Hide & Catch Email box on the post edit screen  
+   ![The Hide & Catch Email box on the post edit screen](./.wordpress-org/screenshot-1.jpg)
+2. The email form that replaces the post's content  
+   ![The email form that replaces the post's content](./.wordpress-org/screenshot-2.jpg)
+3. The notification email you receive for each submission  
+   ![The notification email you receive for each submission](./.wordpress-org/screenshot-3.jpg)
 
 ## Development
 
