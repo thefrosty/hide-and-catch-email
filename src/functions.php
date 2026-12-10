@@ -5,19 +5,22 @@
  * @package HideAndCatchEmail
  */
 
-declare( strict_types = 1 );
+declare(strict_types=1);
 
-defined( 'ABSPATH' ) || exit;
+use HideAndCatchEmail\Plugin;
 
-if ( ! function_exists( 'hace_is_unlocked' ) ) {
-	/**
-	 * Whether the current visitor can see a post's gated content.
-	 *
-	 * @param int $post_id Post ID.
-	 */
-	function hace_is_unlocked( int $post_id ): bool {
-		$access = \HideAndCatchEmail\Plugin::instance()->access;
+defined('ABSPATH') || exit;
 
-		return $access->can_bypass( $post_id ) || $access->is_unlocked( $post_id );
-	}
+if (!function_exists('hace_is_unlocked')) {
+    /**
+     * Whether the current visitor can see a post's gated content.
+     *
+     * @param int $post_id Post ID.
+     */
+    function hace_is_unlocked(int $post_id): bool
+    {
+        $access = Plugin::instance()->access;
+
+        return $access->canBypass($post_id) || $access->isUnlocked($post_id);
+    }
 }

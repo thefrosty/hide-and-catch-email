@@ -15,30 +15,32 @@
  * @package HideAndCatchEmail
  */
 
-declare( strict_types = 1 );
+declare(strict_types=1);
 
-defined( 'ABSPATH' ) || exit;
+use HideAndCatchEmail\Plugin;
+
+defined('ABSPATH') || exit;
 
 spl_autoload_register(
-	static function ( string $class_name ): void {
-		$prefix = 'HideAndCatchEmail\\';
+    static function (string $class_name): void {
+        $prefix = 'HideAndCatchEmail\\';
 
-		if ( ! str_starts_with( $class_name, $prefix ) ) {
-			return;
-		}
+        if (!str_starts_with($class_name, $prefix)) {
+            return;
+        }
 
-		$file = __DIR__ . '/src/' . str_replace( '\\', '/', substr( $class_name, strlen( $prefix ) ) ) . '.php';
+        $file = __DIR__ . '/src/' . str_replace('\\', '/', substr($class_name, strlen($prefix))) . '.php';
 
-		if ( is_readable( $file ) ) {
-			require $file;
-		}
-	}
+        if (is_readable($file)) {
+            require $file;
+        }
+    }
 );
 
 add_action(
-	'plugins_loaded',
-	static function (): void {
-		\HideAndCatchEmail\Plugin::boot( __FILE__ );
-		require_once __DIR__ . '/src/functions.php';
-	}
+    'plugins_loaded',
+    static function (): void {
+        Plugin::boot(__FILE__);
+        require_once __DIR__ . '/src/functions.php';
+    }
 );

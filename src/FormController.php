@@ -5,85 +5,92 @@
  * @package HideAndCatchEmail
  */
 
-declare( strict_types = 1 );
+declare(strict_types=1);
 
 namespace HideAndCatchEmail;
 
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 
 /**
  * Processes the post on template_redirect, before any output, so cookies can be
  * set and a successful submission can redirect (Post/Redirect/Get).
  */
-final class FormController {
+final class FormController
+{
 
-	/**
-	 * Results from this request, keyed by post ID.
-	 *
-	 * @var array<int, array{gate: string, result: Result}>
-	 */
-	private array $results = array();
+    /**
+     * Results from this request, keyed by post ID.
+     *
+     * @var array<int, array{gate: string, result: Result}>
+     */
+    private array $results = [];
 
-	/**
-	 * @param Plugin $plugin Plugin instance.
-	 */
-	public function __construct( private readonly Plugin $plugin ) {}
+    /**
+     * @param Plugin $plugin Plugin instance.
+     */
+    public function __construct(private readonly Plugin $plugin)
+    {
+    }
 
-	/**
-	 * Hook in.
-	 */
-	public function register(): void {
-		add_action( 'template_redirect', $this->maybe_handle( ... ), 5 );
-	}
+    /**
+     * Hook in.
+     */
+    public function register(): void
+    {
+        add_action('template_redirect', $this->maybeHandle(...), 5);
+    }
 
-	/**
-	 * Handle a no-JS submission.
-	 */
-	public function maybe_handle(): void {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Public form; protected by honeypot and rate limiting.
-		if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || 'submit' !== ( $_POST['hace_action'] ?? '' ) ) {
-			return;
-		}
+    /**
+     * Handle a no-JS submission.
+     * phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable.DisallowedSuperGlobalVariable
+     */
+    public function maybeHandle(): void
+    {
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Public form; protected by honeypot and rate limiting.
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ($_POST['hace_action'] ?? '') !== 'submit') {
+            return;
+        }
 
-		$input = wp_unslash( $_POST );
-		// phpcs:enable
+        $input = wp_unslash($_POST);
+        // phpcs:enable
 
-		$post_id = absint( $input['hace_post_id'] ?? 0 );
-		$step    = sanitize_key( (string) ( $input['hace_step'] ?? 'details' ) );
-		$gate    = sanitize_text_field( (string) ( $input['hace_gate'] ?? '' ) );
-		$result  = $this->plugin->handler->handle( $post_id, $step, (array) $input );
+        $post_id = absint($input['hace_post_id'] ?? 0);
+        $step    = sanitize_key((string) ($input['hace_step'] ?? 'details'));
+        $gate    = sanitize_text_field((string) ($input['hace_gate'] ?? ''));
+        $result  = $this->plugin->handler->handle($post_id, $step, (array) $input);
 
-		if ( ResultStatus::Unlocked === $result->status ) {
-			wp_safe_redirect( (string) get_permalink( $post_id ) );
-			exit;
-		}
+        if (ResultStatus::Unlocked === $result->status) {
+            wp_safe_redirect((string) get_permalink($post_id));
+            exit;
+        }
 
-		$this->results[ $post_id ] = array(
-			'gate'   => $gate,
-			'result' => $result,
-		);
-	}
+        $this->results[$post_id] = [
+            'gate'   => $gate,
+            'result' => $result,
+        ];
+    }
 
-	/**
-	 * Result to show in a gate during this request.
-	 *
-	 * Field errors and values only go to the gate that was submitted; a new step
-	 * applies to every gate on the post.
-	 *
-	 * @param int    $post_id Post ID.
-	 * @param string $gate_id Gate id.
-	 */
-	public function result_for( int $post_id, string $gate_id ): ?Result {
-		$entry = $this->results[ $post_id ] ?? null;
+    /**
+     * Result to show in a gate during this request.
+     *
+     * Field errors and values only go to the gate that was submitted; a new step
+     * applies to every gate on the post.
+     *
+     * @param int    $post_id Post ID.
+     * @param string $gate_id Gate id.
+     */
+    public function resultFor(int $post_id, string $gate_id): ?Result
+    {
+        $entry = $this->results[$post_id] ?? null;
 
-		if ( null === $entry ) {
-			return null;
-		}
+        if ($entry === null) {
+            return null;
+        }
 
-		if ( $entry['gate'] === $gate_id || ResultStatus::Step === $entry['result']->status ) {
-			return $entry['result'];
-		}
+        if ($entry['gate'] === $gate_id || ResultStatus::Step === $entry['result']->status) {
+            return $entry['result'];
+        }
 
-		return null;
-	}
+        return null;
+    }
 }
