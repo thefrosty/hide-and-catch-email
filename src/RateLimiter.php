@@ -52,6 +52,7 @@ final class RateLimiter
 
     /**
      * Client IP. Uses REMOTE_ADDR only; filter it if you sit behind a trusted proxy.
+     *
      * phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable.DisallowedSuperGlobalVariable
      */
     private function ip(): string

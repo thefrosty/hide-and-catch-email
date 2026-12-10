@@ -30,7 +30,8 @@ final readonly class Result
         public array $errors = [],
         public string $step = '',
         public array $values = [],
-    ) {}
+    ) {
+    }
 
     /**
      * @param string                $message Message.

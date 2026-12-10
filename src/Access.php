@@ -117,6 +117,7 @@ final class Access
      *
      * @param string $name    Cookie name.
      * @param int    $post_id Post ID the value was signed for.
+     *
      * phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable.DisallowedSuperGlobalVariable
      */
     public function readSignedCookie(string $name, int $post_id): ?string
@@ -160,6 +161,7 @@ final class Access
      * @param string $name    Cookie name.
      * @param string $value   Cookie value.
      * @param int    $expires Unix timestamp.
+     *
      * phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable.DisallowedSuperGlobalVariable
      */
     public function setCookie(string $name, string $value, int $expires): void

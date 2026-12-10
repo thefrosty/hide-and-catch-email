@@ -153,6 +153,7 @@ final class MetaBox
      *
      * @param int     $post_id Post ID.
      * @param WP_Post $post    Post.
+     *
      * phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable.DisallowedSuperGlobalVariable
      */
     public function save(int $post_id, WP_Post $post): void

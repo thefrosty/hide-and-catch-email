@@ -88,11 +88,11 @@ final class RestController
         $result  = $this->plugin->handler->handle($post_id, (string) $request->get_param('step'), (array) $request->get_param('fields'));
         $data    = $result->toArray();
 
-        if (ResultStatus::Step === $result->status) {
+        if ($result->status === ResultStatus::Step) {
             $data['html'] = $this->plugin->form->render($post_id, $gate, result: $result);
         }
 
-        $response = new WP_REST_Response($data, ResultStatus::Error === $result->status ? 422 : 200);
+        $response = new WP_REST_Response($data, $result->status === ResultStatus::Error ? 422 : 200);
         $response->header('Cache-Control', 'no-store, private');
 
         return $response;

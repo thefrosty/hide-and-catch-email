@@ -56,7 +56,7 @@ final class Form
             'intro'    => isset($args['intro']) ? (string) $args['intro'] : $this->plugin->settings->intro($post_id),
             'action'   => (string) (get_permalink($post_id) ?: home_url('/')),
             'message'  => $result?->message ?? '',
-            'is_error' => ResultStatus::Error === $result?->status,
+            'is_error' => $result?->status === ResultStatus::Error,
             'values'   => $result?->values ?? [],
             'errors'   => $result?->errors ?? [],
         ];

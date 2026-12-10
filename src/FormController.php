@@ -42,6 +42,7 @@ final class FormController
 
     /**
      * Handle a no-JS submission.
+     *
      * phpcs:disable SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable.DisallowedSuperGlobalVariable
      */
     public function maybeHandle(): void
@@ -59,7 +60,7 @@ final class FormController
         $gate    = sanitize_text_field((string) ($input['hace_gate'] ?? ''));
         $result  = $this->plugin->handler->handle($post_id, $step, (array) $input);
 
-        if (ResultStatus::Unlocked === $result->status) {
+        if ($result->status === ResultStatus::Unlocked) {
             wp_safe_redirect((string) get_permalink($post_id));
             exit;
         }
@@ -87,7 +88,7 @@ final class FormController
             return null;
         }
 
-        if ($entry['gate'] === $gate_id || ResultStatus::Step === $entry['result']->status) {
+        if ($entry['gate'] === $gate_id || $entry['result']->status === ResultStatus::Step) {
             return $entry['result'];
         }
 
