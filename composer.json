@@ -1,0 +1,45 @@
+{
+  "name": "thefrosty/hide-and-catch-email",
+  "description": "Hide a post's content behind a simple email-capture form.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://wordpress.org/plugins/hide-and-catch-email/",
+  "authors": [
+    {
+      "name": "Austin Passy",
+      "email": "367897+thefrosty@users.noreply.github.com",
+      "homepage": "https://austin.passy.co",
+      "role": "Developer"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/thefrosty/hide-and-catch-email/issues",
+    "source": "https://github.com/thefrosty/hide-and-catch-email",
+    "forum": "https://wordpress.org/support/plugin/hide-and-catch-email/"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "platform": {
+      "php": "8.3.0"
+    },
+    "sort-packages": true
+  },
+  "require": {
+    "php": "^8.3"
+  },
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpcompatibility/php-compatibility": "^9.3",
+    "slevomat/coding-standard": "^8.18",
+    "squizlabs/php_codesniffer": "^3.11",
+    "thefrosty/wp-utilities-dev": "dev-main",
+    "wp-coding-standards/wpcs": "^3.1"
+  },
+  "scripts": {
+    "install-codestandards": "Dealerdirect\\Composer\\Plugin\\Installers\\PHPCodeSniffer\\Plugin::run",
+    "phpcs": "bash ./vendor/bin/phpcs.sh --standard=phpcs-ruleset.xml",
+    "phpcs:fix": "bash ./vendor/bin/phpcbf.sh --standard=phpcs-ruleset.xml"
+  }
+}
