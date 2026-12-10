@@ -1,0 +1,72 @@
+name: CI Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# Cancels all previous workflow runs for the same branch that have not yet completed.
+concurrency:
+  # The concurrency group contains the workflow name and the branch name.
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  run-phpcs:
+    name: Run PHPCS
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version: [ "8.3", "8.4", "8.5" ]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        id: ci-setup
+        uses: thefrosty/wp-utilities-dev/actions/ci-setup@main
+        with:
+          coverage: 'none'
+          extensions: 'curl'
+          extensions-cache-key: run-phpcs-${{ matrix.php-version }}
+          php-version: ${{ matrix.php-version }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tools: 'composer, cs2pr, phpcs'
+
+      - name: Run PHPCS
+        continue-on-error: false
+        id: phpcs
+        run: composer phpcs
+        env:
+          CHANGED_FILES: ${{ steps.ci-setup.outputs.files }}
+          PHP_VERSION: ${{ matrix.php-version }}
+
+      - name: Show PHPCS results in PR
+        if: ${{ always() && steps.phpcs.outcome == 'failure' && matrix.php-version == '8.3' }}
+        run: cs2pr ./phpcs-report.xml
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # Lets Plugin Check post its results on the PR.
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Check the package as it ships to WordPress.org (.distignore applied), under the .org slug.
+      - name: Build
+        run: |
+          mkdir -p build/hide-and-catch-email
+          rsync -a --exclude=/build --exclude-from=.distignore ./ build/hide-and-catch-email/
+
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: build/hide-and-catch-email
+          slug: hide-and-catch-email

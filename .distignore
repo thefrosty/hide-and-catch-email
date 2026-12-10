@@ -1,0 +1,15 @@
+/.git
+/.github
+/.wordpress-org
+/.idea
+/vendor
+.distignore
+.gitattributes
+.gitignore
+AGENTS.md
+CLAUDE.md
+README.md
+composer.json
+composer.lock
+phpcs-report.xml
+phpcs-ruleset.xml
