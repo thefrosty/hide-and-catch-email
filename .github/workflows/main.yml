@@ -52,6 +52,9 @@ jobs:
   plugin-check:
     name: WordPress Plugin Check
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # Lets Plugin Check post its results on the PR.
     steps:
       - name: Checkout
         uses: actions/checkout@v7

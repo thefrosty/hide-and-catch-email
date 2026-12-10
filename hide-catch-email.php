@@ -5,7 +5,6 @@
  * Description:       Hide a post's content behind a simple email-capture form. Enable it per post in the "Hide &amp; Catch Email" box.
  * Version:           1.0.0
  * Requires at least: 6.7
- * Tested up to:      7.2
  * Requires PHP:      8.3
  * Author:            Austin Passy
  * Author URI:        https://austin.passy.co
