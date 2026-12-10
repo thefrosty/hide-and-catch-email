@@ -22,6 +22,11 @@ defined('ABSPATH') || exit;
 final class SubmissionHandler
 {
 
+    public const string DOMAIN_CACHE_PREFIX = 'hace_mail_domain_';
+    public const string DOMAIN_OK = 'ok';
+    public const string DOMAIN_BAD = 'bad';
+    public const string DNS_CONTROL_DOMAIN = 'wordpress.org';
+
     /**
      * @param Plugin $plugin Plugin instance.
      */
@@ -138,6 +143,8 @@ final class SubmissionHandler
             $errors['email'] = __('You forgot to enter your email address.', 'hide-and-catch-email');
         } elseif (!is_email($data['raw_email'])) {
             $errors['email'] = __('You entered an invalid email address.', 'hide-and-catch-email');
+        } elseif (!$this->hasMailDomain($data['email'])) {
+            $errors['email'] = __('That email address can\'t receive mail. Please check the domain.', 'hide-and-catch-email');
         }
 
         /**
@@ -156,6 +163,86 @@ final class SubmissionHandler
          * @param array<string, mixed>  $data   Normalized data.
          */
         return (array) apply_filters('hace_validate_details', $errors, $data);
+    }
+
+    /**
+     * Whether the email's domain can receive mail: it has an MX record, or an A/AAAA record to fall back on.
+     * Results are cached per domain for a day. When DNS can't be queried, the address is accepted.
+     *
+     * @param string $email A valid email address.
+     */
+    public function hasMailDomain(string $email): bool
+    {
+        /**
+         * Filter whether to check that the email's domain can receive mail.
+         *
+         * @param bool   $check Default true.
+         * @param string $email Email address.
+         */
+        if (!apply_filters('hace_check_email_domain', true, $email)) {
+            return true;
+        }
+
+        $domain = strtolower(substr((string) strrchr($email, '@'), 1));
+
+        if ($domain === '' || !function_exists('dns_get_record')) {
+            return true;
+        }
+
+        if (function_exists('idn_to_ascii')) {
+            $domain = idn_to_ascii($domain, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46) ?: $domain;
+        }
+
+        $key = self::DOMAIN_CACHE_PREFIX . md5($domain);
+        $cached = get_transient($key);
+
+        if ($cached === self::DOMAIN_OK || $cached === self::DOMAIN_BAD) {
+            return $cached === self::DOMAIN_OK;
+        }
+
+        $valid = $this->domainHasRecords($domain);
+
+        // No records: make sure DNS works at all before trusting that. Some hosts' resolvers answer
+        // every query with nothing, which would otherwise reject every address.
+        if ($valid === false && $this->domainHasRecords(self::DNS_CONTROL_DOMAIN) !== true) {
+            $valid = null;
+        }
+
+        // DNS couldn't be queried: don't block the visitor, and don't cache the guess.
+        if ($valid === null) {
+            return true;
+        }
+
+        set_transient($key, $valid ? self::DOMAIN_OK : self::DOMAIN_BAD, DAY_IN_SECONDS);
+
+        return $valid;
+    }
+
+    /**
+     * Look up MX records, falling back to A/AAAA (RFC 5321 implicit MX).
+     *
+     * @param string $domain ASCII domain.
+     * @return bool|null Whether records exist, or null when the lookup itself failed.
+     */
+    private function domainHasRecords(string $domain): ?bool
+    {
+        // Trailing dot: query the domain as-is, without the server's search domains.
+        $fqdn = $domain . '.';
+
+        foreach ([DNS_MX, DNS_A, DNS_AAAA] as $type) {
+            // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A failed lookup warns; false is handled below.
+            $records = @dns_get_record($fqdn, $type);
+
+            if ($records === false) {
+                return null;
+            }
+
+            if ($records !== []) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

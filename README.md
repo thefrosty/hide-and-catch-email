@@ -34,7 +34,7 @@ Need to hide just part of a post with a block, a log of every submission or emai
 
 * `hace_is_unlocked( $post_id )` checks access.
 * `hace_loaded` fires with the plugin instance once its services are ready; add-ons (including Pro) hook in there.
-* Filters include `hace_notification_recipient`, `hace_cookie_lifetime`, `hace_rate_limit`, `hace_require_message`, `hace_allow_send_copy`, `hace_capability_options` and `hace_settings_fields`.
+* Filters include `hace_notification_recipient`, `hace_cookie_lifetime`, `hace_rate_limit`, `hace_require_message`, `hace_allow_send_copy`, `hace_check_email_domain`, `hace_capability_options` and `hace_settings_fields`.
 * The JavaScript dispatches a `hace:unlocked` event on `document` after content is revealed.
 
 **Keep a post unlocked for 30 days**
@@ -114,6 +114,7 @@ The [deploy workflow](./.github/workflows/deploy.yml) checks that the tag, `Vers
 * Rebuilt for PHP 8.3+ and WordPress 6.7+.
 * New: dependency-free JavaScript (no jQuery) that submits through the REST API and reveals content without a reload; works without JavaScript too.
 * New: rate limiting, accessible error messages and an overridable form template.
+* New: email addresses must use a domain that can receive mail (checked by DNS). Turn it off with the `hace_check_email_domain` filter.
 * New: excerpts and feeds no longer expose hidden content.
 * Security: signed, HttpOnly unlock cookies scoped to each post; all output escaped; meta box nonce and capability checks.
 * New: the settings box links to Pro's Hidden Content block when you use the block editor without Pro.
