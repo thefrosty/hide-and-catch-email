@@ -48,3 +48,22 @@ jobs:
       - name: Show PHPCS results in PR
         if: ${{ always() && steps.phpcs.outcome == 'failure' && matrix.php-version == '8.3' }}
         run: cs2pr ./phpcs-report.xml
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Check the package as it ships to WordPress.org (.distignore applied), under the .org slug.
+      - name: Build
+        run: |
+          mkdir -p build/hide-and-catch-email
+          rsync -a --exclude=/build --exclude-from=.distignore ./ build/hide-and-catch-email/
+
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: build/hide-and-catch-email
+          slug: hide-and-catch-email

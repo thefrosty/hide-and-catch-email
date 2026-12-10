@@ -1,0 +1,53 @@
+name: "Deploy to .org & upload release asset"
+
+on:
+  release:
+    types: [ published ]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    name: New tag
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # WordPress.org serves the folder named by the readme's "Stable tag", so the release tag, the plugin header
+      # "Version" and the readme "Stable tag" must all match before anything is committed to SVN.
+      - name: Check versions match the release tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          tag="${TAG#v}"
+          header=$(sed -nE 's/^[ *]*Version:[[:space:]]*([^[:space:]]+).*/\1/p' hide-catch-email.php | head -1)
+          stable=$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/p' readme.txt | head -1)
+          echo "Release tag: $tag, plugin Version: $header, readme Stable tag: $stable"
+          if [ "$tag" != "$header" ] || [ "$tag" != "$stable" ]; then
+            echo "::error::Release tag, plugin Version header and readme Stable tag must all match."
+            exit 1
+          fi
+
+      - name: WordPress Plugin Deploy
+        if: ${{ !github.event.release.prerelease }}
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SLUG: hide-and-catch-email
+
+      # The same files that go to WordPress.org (.distignore applied), in a hide-and-catch-email/ folder.
+      - name: Create zip
+        run: |
+          mkdir -p plugin-build/hide-and-catch-email
+          rsync -a --exclude=/plugin-build --exclude-from=.distignore ./ plugin-build/hide-and-catch-email/
+          (cd plugin-build && zip -qr hide-and-catch-email.zip hide-and-catch-email)
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v3
+        with:
+          files: plugin-build/hide-and-catch-email.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

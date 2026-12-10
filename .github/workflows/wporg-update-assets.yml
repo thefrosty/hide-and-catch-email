@@ -1,0 +1,38 @@
+name: "Deploy assets to WordPress.org"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.wordpress-org/**'
+      - 'readme.txt'
+
+jobs:
+  trunk:
+    name: Push to trunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Until the readme's Stable tag has been released, the release deploy publishes the readme and assets instead.
+      # Pushing a readme that points at a tag WordPress.org doesn't have yet would make it serve trunk.
+      - name: Check the Stable tag has been released
+        id: stable
+        run: |
+          stable=$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/p' readme.txt | head -1)
+          if git ls-remote --exit-code --tags origin "refs/tags/$stable" "refs/tags/v$stable" >/dev/null; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Stable tag $stable hasn't been released yet; skipping. The release deploy will publish the readme and assets."
+            echo "released=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: WordPress.org plugin asset/readme update
+        if: ${{ steps.stable.outputs.released == 'true' }}
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          IGNORE_OTHER_FILES: true
+          SLUG: hide-and-catch-email
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
