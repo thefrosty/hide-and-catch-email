@@ -80,10 +80,10 @@ final readonly class Result
     public function toArray(): array
     {
         return [
-            'status'  => $this->status->value,
+            'status' => $this->status->value,
             'message' => $this->message,
-            'errors'  => (object) $this->errors,
-            'step'    => $this->step,
+            'errors' => (object) $this->errors,
+            'step' => $this->step,
         ];
     }
 }

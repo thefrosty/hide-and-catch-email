@@ -21,7 +21,7 @@ final class Plugin
 {
 
     public const string VERSION = '1.0.0';
-    public const string HANDLE  = 'hide-and-catch-email';
+    public const string HANDLE = 'hide-and-catch-email';
 
     private static ?Plugin $instance = null;
 
@@ -40,14 +40,14 @@ final class Plugin
      */
     private function __construct(public readonly string $file)
     {
-        $this->settings        = new Settings();
-        $this->access          = new Access($this->settings);
-        $this->rate_limiter    = new RateLimiter();
-        $this->mailer          = new Mailer();
-        $this->assets          = new Assets($this);
-        $this->form            = new Form($this);
-        $this->gate            = new Gate($this);
-        $this->handler         = new SubmissionHandler($this);
+        $this->settings = new Settings();
+        $this->access = new Access($this->settings);
+        $this->rate_limiter = new RateLimiter();
+        $this->mailer = new Mailer();
+        $this->assets = new Assets($this);
+        $this->form = new Form($this);
+        $this->gate = new Gate($this);
+        $this->handler = new SubmissionHandler($this);
         $this->form_controller = new FormController($this);
     }
 

@@ -13,7 +13,7 @@ defined('ABSPATH') || exit;
 
 enum ResultStatus: string
 {
-    case Error    = 'error';
-    case Step     = 'step';
+    case Error = 'error';
+    case Step = 'step';
     case Unlocked = 'unlocked';
 }

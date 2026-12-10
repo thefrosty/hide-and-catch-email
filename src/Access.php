@@ -135,7 +135,7 @@ final class Access
         }
 
         [$encoded, $signature] = explode('.', $raw, 2);
-        $value                   = self::base64urlDecode($encoded);
+        $value = self::base64urlDecode($encoded);
 
         if ($value === null || !hash_equals($this->sign($post_id, $value), $signature)) {
             return null;
@@ -171,10 +171,10 @@ final class Access
                 $name,
                 $value,
                 [
-                    'expires'  => $expires,
-                    'path'     => COOKIEPATH ? COOKIEPATH : '/',
-                    'domain'   => COOKIE_DOMAIN ? COOKIE_DOMAIN : '',
-                    'secure'   => is_ssl(),
+                    'expires' => $expires,
+                    'path' => COOKIEPATH ? COOKIEPATH : '/',
+                    'domain' => COOKIE_DOMAIN ? COOKIE_DOMAIN : '',
+                    'secure' => is_ssl(),
                     'httponly' => true,
                     'samesite' => 'Lax',
                 ]

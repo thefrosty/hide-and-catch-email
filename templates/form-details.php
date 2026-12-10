@@ -12,11 +12,11 @@
 
 defined('ABSPATH') || exit;
 
-$hace_uid     = 'hace-' . $ctx['gate_id'];
-$hace_value   = static fn(string $field): string => is_scalar($ctx['values'][$field] ?? null) ? (string) $ctx['values'][$field] : '';
-$hace_error   = static fn(string $field): string => (string) ($ctx['errors'][$field] ?? '');
+$hace_uid = 'hace-' . $ctx['gate_id'];
+$hace_value = static fn(string $field): string => is_scalar($ctx['values'][$field] ?? null) ? (string) $ctx['values'][$field] : '';
+$hace_error = static fn(string $field): string => (string) ($ctx['errors'][$field] ?? '');
 $hace_invalid = static fn(string $field): string => $hace_error($field) !== '' ? ' aria-invalid="true"' : '';
-$hace_err_el  = static function (string $field) use ($hace_uid, $hace_error): void {
+$hace_err_el = static function (string $field) use ($hace_uid, $hace_error): void {
     printf(
         '<span class="hace-field__error" id="%1$s-%2$s-error" data-hace-error="%2$s"%3$s>%4$s</span>',
         esc_attr($hace_uid),
